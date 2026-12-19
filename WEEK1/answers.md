@@ -1,0 +1,2 @@
+In this case when MUTATION_RATE=0,no new characters are ever added and any missing letter from the start stays missing forever.so it gets stuck 
+With 0.5, it still struggles or takes much longer (often hitting Did not converge), because half the letters get scrambled each generation and wipe out good matches almost as fast as they appear

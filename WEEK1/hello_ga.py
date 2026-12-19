@@ -30,7 +30,11 @@ def random_string():
     len(TARGET) times. Each time, add random.choice(CHARS) to it.
     """
     # TODO: your code here
-    pass
+    str=""
+    for i in range(len(TARGET)):
+        str=str+random.choice(CHARS)
+    return str
+    # pass
 
 
 def fitness(s):
@@ -46,7 +50,12 @@ def fitness(s):
     and compare s[i] with TARGET[i]. Keep a counter.
     """
     # TODO: your code here
-    pass
+    score=0
+    for i in range(len(TARGET)):
+        if s[i]==TARGET[i]:
+            score=score+1
+    return score
+    # pass
 
 
 def pick_parent(population):
@@ -64,7 +73,13 @@ def pick_parent(population):
     (Or, if you're curious: max(the_three, key=fitness).)
     """
     # TODO: your code here
-    pass
+    ran_3=random.sample(population,3)
+    won=ran_3[0]
+    for i in ran_3:
+        if fitness(i)>fitness(won):
+            won=i
+    return won
+    # pass
 
 
 def crossover(a, b):
@@ -78,6 +93,8 @@ def crossover(a, b):
     Hint: use slicing.  half = len(a) // 2   then   a[:half] and b[half:]
     """
     # TODO: your code here
+    half= len(a) // 2
+    return a[:half] + b[half:]
     pass
 
 
@@ -97,7 +114,15 @@ def mutate(s, rate=MUTATION_RATE):
         else:                       add c
     """
     # TODO: your code here
-    pass
+    new_str=""
+    for char in s:
+        if random.random()<rate:
+            new_str=new_str+random.choice(CHARS)
+        else:
+            new_str=new_str+char
+    return new_str
+
+    # pass
 
 
 def main():
@@ -125,7 +150,31 @@ def main():
         Done!
     """
     # TODO: your code here
-    pass
+    popu=[]
+    for i in range(POP_SIZE):
+        popu.append(random_string())
+    for j in range(MAX_GENERATIONS):
+        best_str=popu[0]
+        for stri in popu:
+            if fitness(stri)>fitness(best_str):
+                best_str=stri
+        print(f"Gen {j}:  {best_str}  ({fitness(best_str)}/{len(TARGET)})")
+
+        if fitness(best_str)==len(TARGET):
+            print("Done!")
+            return
+        new_popu=[best_str]
+        while len(new_popu)<POP_SIZE:
+            parent1=pick_parent(popu)
+            parent2=pick_parent(popu)
+            child=mutate(crossover(parent1,parent2))#otherway around??
+            new_popu.append(child)
+
+        popu=new_popu
+    print("Did not converge")   
+
+    # pass
+
 
 
 # ---------------- Tests: run this file to check your functions ----------------
@@ -164,4 +213,4 @@ if __name__ == "__main__":
 
     print("\nAll tests passed! Now uncomment main() below and run again.")
 
-    # main()
+    main()
